@@ -1,161 +1,173 @@
 @import "tailwindcss";
 
 @theme {
-  --font-manga: var(--font-manga);
+  --font-display: var(--font-display);
   --font-body: var(--font-body);
   --font-mono: var(--font-mono);
-  --font-pixel: var(--font-pixel);
 
-  --color-parch: #F5E6D0;
-  --color-parch2: #EDD9B8;
-  --color-sand: #E8C89F;
-  --color-gold: #C49A6C;
-  --color-brown: #8B5E3C;
-  --color-ink: #2C1810;
-  --color-orange: #E8621A;
-  --color-flame: #FF9445;
-  --color-sage: #7FB3A0;
-  --color-cream: #FBF4EA;
-  --color-panel: #F0DCC0;
-  --color-violet: #8A6BBF;
+  /* Palette éditoriale : papier neutre, encre profonde, un orange franc
+     employé avec parcimonie (liens, jauges, états actifs). */
+  --color-paper: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F2F2F1;
+  --color-ink: #16161A;
+  --color-muted: #6B6B70;
+  --color-line: #E3E3E1;
+  --color-accent: #E8621A;
+  --color-accent-soft: #FDEDE3;
 
-  --shadow-manga: 4px 4px 0 #2C1810;
-  --shadow-manga-hover: 6px 6px 0 #2C1810;
-  --shadow-manga-sm: 2px 2px 0 #2C1810;
-  --shadow-manga-lg: 8px 8px 0 #2C1810;
+  --animate-cue: cue 1.8s ease-in-out infinite;
+  --animate-blob: blob 22s ease-in-out infinite;
+  --animate-blob-fast: blob 6s ease-in-out infinite;
 
-  --animate-badge-bounce: badge-bounce 1.8s ease-in-out infinite;
-  --animate-hud-pulse: hud-pulse 1.6s ease-in-out infinite;
-  --animate-blink: blink 1.1s steps(1) infinite;
-  --animate-drift: drift 7s ease-in-out infinite;
-  --animate-eq: eq 0.9s ease-in-out infinite;
+  @keyframes blob {
+    0%, 100% { border-radius: 58% 42% 55% 45% / 48% 52% 48% 52%; }
+    33%      { border-radius: 45% 55% 42% 58% / 56% 44% 56% 44%; }
+    66%      { border-radius: 52% 48% 61% 39% / 42% 57% 43% 58%; }
+  }
+  @keyframes cue {
+    0%, 100% { transform: translateY(0); opacity: .55; }
+    50%      { transform: translateY(6px); opacity: 1; }
+  }
+}
 
-  @keyframes badge-bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
+/* ------------------------------------------------------------------ *
+ *  Thème sombre : on redéfinit les mêmes jetons, les utilitaires suivent.
+ *  L'encre et le papier s'inversent — un bouton « fond encre / texte papier »
+ *  devient donc clair sur fond sombre, sans changer une seule classe.
+ * ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-paper: #0D0D0F;
+  --color-surface: #141417;
+  --color-surface-2: #1A1A1E;
+  --color-ink: #F1F1EF;
+  --color-muted: #9A9AA2;
+  --color-line: #26262C;
+  --color-accent: #FF7A33;
+  --color-accent-soft: #2A1A10;
+}
+
+/* Filet de sécurité : si le script du gabarit ne s'exécute pas, le thème suit
+   quand même la préférence du système — sauf si le visiteur a choisi le clair. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --color-paper: #0D0D0F;
+    --color-surface: #141417;
+    --color-surface-2: #1A1A1E;
+    --color-ink: #F1F1EF;
+    --color-muted: #9A9AA2;
+    --color-line: #26262C;
+    --color-accent: #FF7A33;
+    --color-accent-soft: #2A1A10;
   }
-  @keyframes hud-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(232,98,26,.55); }
-    50%      { box-shadow: 0 0 16px 3px rgba(232,98,26,.55); }
-  }
-  @keyframes blink {
-    0%, 49%  { opacity: 1; }
-    50%,100% { opacity: .15; }
-  }
-  @keyframes drift {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50%      { transform: translateY(-10px) rotate(1.5deg); }
-  }
-  @keyframes eq {
-    0%, 100% { height: 20%; }
-    50%      { height: 100%; }
+
+  :root:not([data-theme='light']) .grain::before {
+    mix-blend-mode: screen;
+    opacity: 0.05;
   }
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 5rem; /* la barre de navigation ne masque plus les ancres */
+
+    /* Fond explicite indispensable : sans lui, celui de `body` est propagé au
+       canevas du navigateur, qui n'appartient à aucun contexte d'empilement.
+       Le curseur en `mix-blend-mode` n'aurait alors rien à mélanger et
+       resterait blanc — donc invisible sur fond clair. */
+    background-color: var(--color-paper);
+  }
+
   body {
-    @apply bg-ink text-ink font-body overflow-x-hidden cursor-none;
+    @apply bg-paper text-ink font-body antialiased;
   }
-  /* Écrans tactiles : pas de souris, donc pas de curseur maison — sinon il
-     reste planté au milieu de l'écran. */
+
+  /* Le curseur maison n'est posé qu'une fois le script actif : sans JavaScript,
+     le visiteur garde son curseur système. */
+  body.has-cursor {
+    cursor: none;
+  }
+  body.has-cursor a,
+  body.has-cursor button {
+    cursor: none;
+  }
   @media (hover: none), (pointer: coarse) {
-    body { cursor: auto; }
-    .custom-cursor { display: none !important; }
+    body.has-cursor,
+    body.has-cursor a,
+    body.has-cursor button { cursor: auto; }
+    .cursor-dot { display: none !important; }
   }
-  /* verrou de scroll posé par le deck plein écran (retiré au démontage) */
-  body.deck-locked {
-    @apply overflow-hidden;
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
   }
 }
 
 @layer utilities {
-  .text-stroke-ink   { -webkit-text-stroke: 2px #2C1810; }
-  .text-stroke-ink-sm{ -webkit-text-stroke: 1px #2C1810; }
-  .text-stroke-orange-fade { -webkit-text-stroke: 1px rgba(44,24,16,.3); }
+  /* Intitulé de section : petites capitales espacées, en monospace. */
+  .label {
+    @apply font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted;
+  }
 
-  .speech-bubble::before {
+  /* Filet de 1px, la respiration principale de la mise en page. */
+  .rule {
+    @apply border-t border-line;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Grain discret, pour éviter l'aplat numérique parfait. */
+  .grain::before {
     content: '';
-    position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
-    border-left: 12px solid transparent;
-    border-right: 12px solid transparent;
-    border-top: 18px solid #2C1810;
-  }
-  .speech-bubble::after {
-    content: '';
-    position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-top: 16px solid #FBF4EA;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.028;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  .p-bg-1 { background: repeating-linear-gradient(45deg, #E8C89F 0, #E8C89F 10px, #D4A96A 10px, #D4A96A 20px); }
-  .p-bg-2 { background: repeating-linear-gradient(-45deg, #D4E8E0 0, #D4E8E0 10px, #7FB3A0 10px, #7FB3A0 20px); }
-  .p-bg-3 { background: repeating-linear-gradient(90deg, #F5E6D0 0, #F5E6D0 15px, #C49A6C 15px, #C49A6C 16px); }
-  .p-bg-4 { background: repeating-linear-gradient(0deg, #EDD9B8 0, #EDD9B8 12px, #8B5E3C 12px, #8B5E3C 13px); }
-
-  .char-card-bg::before {
-    content: '';
-    position: absolute; inset: 0;
-    background-image: repeating-linear-gradient(45deg, rgba(196,154,108,.12) 0, rgba(196,154,108,.12) 1px, transparent 0, transparent 50%);
-    background-size: 10px 10px;
+  /* Forme organique du portrait : le cadre rectangulaire faisait trop
+     « photo d'identité ». La déformation reste lente et discrète. */
+  .blob {
+    border-radius: 58% 42% 55% 45% / 48% 52% 48% 52%;
   }
 
-  .border-manga { border-width: 3px; }
-
-  /* --- Décors de fond des panneaux --- */
-  .halftone {
-    background-image: radial-gradient(circle, rgba(44,24,16,.10) 1px, transparent 1px);
-    background-size: 16px 16px;
-  }
-  .halftone-dense {
-    background-image: radial-gradient(circle, rgba(44,24,16,.14) 1.4px, transparent 1.4px);
-    background-size: 10px 10px;
-  }
-  .grid-lines {
-    background-image:
-      linear-gradient(rgba(44,24,16,.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(44,24,16,.07) 1px, transparent 1px);
-    background-size: 42px 42px;
-  }
-  .scanlines::after {
-    content: '';
-    position: absolute; inset: 0; pointer-events: none;
-    background: repeating-linear-gradient(0deg, rgba(44,24,16,.055) 0 1px, transparent 1px 3px);
+:root[data-theme='dark'] .grain::before {
+    mix-blend-mode: screen;
+    opacity: 0.05;
   }
 
-  /* --- HUD / jauges --- */
-  .hp-fill {
-    background-image: repeating-linear-gradient(
-      -45deg, #E8621A 0 6px, #FF9445 6px 12px
-    );
-  }
-  .mp-fill {
-    background-image: repeating-linear-gradient(
-      -45deg, #7FB3A0 0 6px, #A7D3C4 6px 12px
-    );
-  }
-  .bar-notch {
-    background-image: repeating-linear-gradient(
-      90deg, transparent 0 13px, rgba(44,24,16,.55) 13px 15px
-    );
-  }
-  .bar-notch-y {
-    background-image: repeating-linear-gradient(
-      0deg, transparent 0 14px, rgba(44,24,16,.6) 14px 16px
-    );
-  }
-  .glow-orange { box-shadow: 0 0 14px 2px rgba(232,98,26,.65), var(--shadow-manga-sm); }
-  .glow-sage   { box-shadow: 0 0 14px 2px rgba(127,179,160,.6); }
-
-  /* barres de défilement internes discrètes */
-  .thin-scroll { scrollbar-width: thin; scrollbar-color: #C49A6C transparent; }
-  .thin-scroll::-webkit-scrollbar { width: 6px; }
-  .thin-scroll::-webkit-scrollbar-thumb { background: #C49A6C; border-radius: 99px; }
+  .thin-scroll { scrollbar-width: thin; scrollbar-color: #CFCBC3 transparent; }
+  .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+  .thin-scroll::-webkit-scrollbar-thumb { background: #CFCBC3; border-radius: 99px; }
   .thin-scroll::-webkit-scrollbar-track { background: transparent; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-badge-bounce, .animate-hud-pulse, .animate-blink, .animate-drift, .animate-eq {
-    animation: none !important;
-  }
+  html { scroll-behavior: auto; }
+  .animate-cue, .animate-blob, .animate-blob-fast { animation: none !important; }
 }
