@@ -386,7 +386,7 @@ const themeStore = {
 };
 
 /** Capture d'écran, avec repli sobre si le fichier manque. */
-function Shot({ src, alt, label, sizes }: { src?: string; alt: string; label: string; sizes: string }) {
+function Shot({ src, alt, label, sizes, fit = 'object-contain' }: { src?: string; alt: string; label: string; sizes: string; fit?: string }) {
   const [failed, setFailed] = useState(false);
   if (!src || failed) {
     return (
@@ -396,7 +396,7 @@ function Shot({ src, alt, label, sizes }: { src?: string; alt: string; label: st
     );
   }
   return (
-    <Image src={src} alt={alt} fill sizes={sizes} className="object-contain" onError={() => setFailed(true)} />
+    <Image src={src} alt={alt} fill sizes={sizes} className={fit} onError={() => setFailed(true)} />
   );
 }
 
@@ -1125,13 +1125,17 @@ export default function PortfolioClient({ data }: { data: PortfolioContent }) {
                       className="group flex h-full flex-col text-left"
                       aria-label={`Ouvrir la fiche du projet ${p.title}`}
                     >
-                      <div data-thumb className="relative aspect-[4/3] w-full shrink-0 overflow-hidden border border-line bg-surface-2">
+                      {/* La capture remplit la carte (coupée en bas, le haut de page reste visible)
+                          et s'agrandit doucement au survol. */}
+                      <div data-thumb className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border border-line bg-surface-2 transition-[border-color,box-shadow] duration-300 group-hover:border-accent group-hover:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)]">
                         <Shot
                           src={p.imgs?.[0]}
                           alt={`Aperçu du projet ${p.title}`}
                           label={p.stack}
                           sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
+                          fit="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                         />
+                        <span className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" aria-hidden="true" />
                       </div>
 
                       {/* Hauteurs réservées et « Détails » repoussé en bas :
