@@ -25,12 +25,14 @@ const SECTIONS = [
 type Skill = { title: string; level: number; tags: string[] };
 
 const SKILLS: Skill[] = [
-  { title: 'Web & API', level: 92, tags: ['Next.js', 'ReactJS', 'NestJS', 'Laravel', 'ASP.NET Minimal API', 'API REST'] },
+  { title: 'Web & API', level: 92, tags: ['Next.js', 'ReactJS', 'NestJS', 'FastAPI', 'Laravel', 'Prisma', 'ASP.NET Minimal API', 'API REST'] },
   { title: 'Mobile', level: 90, tags: ['React Native', 'Expo', 'Flutter', 'Supabase', 'Firebase', 'App Store', 'Play Store'] },
-  { title: 'Langages', level: 88, tags: ['TypeScript', 'Dart', 'Python', 'C', 'C#'] },
+  { title: 'Langages', level: 88, tags: ['TypeScript', 'JavaScript', 'Python', 'PHP', 'Dart', 'C', 'C#'] },
+  { title: 'IA & vision', level: 80, tags: ['YOLO', 'YOLO-World', 'Vision par ordinateur', 'API Claude', 'OpenAI', 'Stable Diffusion'] },
   { title: 'Bases de données', level: 85, tags: ['PostgreSQL', 'MySQL', 'MongoDB'] },
   { title: 'Conception', level: 82, tags: ['UML', 'Merise', 'Agile Scrum', 'Design patterns'] },
-  { title: 'Déploiement', level: 80, tags: ['GCP', 'Docker', 'GitHub Actions', 'Prometheus', 'Grafana', 'VPS', 'Vercel'] },
+  { title: 'Déploiement', level: 80, tags: ['Docker', 'Caddy', 'VPS', 'GitHub Actions', 'GCP', 'Prometheus', 'Grafana', 'Vercel', 'DigitalOcean', 'OVH', 'O2Switch', 'IONOS', 'Hostinger', 'Tranokala'] },
+  { title: 'Paiement', level: 80, tags: ['Stripe', 'Djomy', 'Lengo Pay', 'Achats intégrés Apple'] },
   { title: 'Python avancé', level: 78, tags: ['Automatisation', 'Scrapy', 'BeautifulSoup', 'Selenium', 'Sockets'] },
 ];
 
@@ -49,6 +51,49 @@ type Project = {
 };
 
 const PROJECTS: Project[] = [
+  {
+    id: 'digirise', kind: 'web', title: 'DigiRise Academy',
+    client: 'VitalLink Guinée', year: '2026', stack: 'Next.js · NestJS',
+    summary: 'Plateforme de formation en ligne : formations, packs et parcours, avec paiement mobile.',
+    techs: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL', 'JWT', 'Djomy', 'Docker', 'Caddy', 'GitHub Actions'],
+    bullets: [
+      "Conception et réalisation d'une plateforme de formation en ligne (formations, packs, parcours)",
+      'Front-end Next.js bilingue (français / anglais) et API NestJS avec Prisma et PostgreSQL',
+      'Authentification JWT et double authentification pour les administrateurs',
+      'Intégration du paiement mobile Djomy',
+      'Déploiement sur VPS avec Docker et Caddy (HTTPS), intégration continue avec GitHub Actions',
+    ],
+  },
+  {
+    id: 'qualiopi', kind: 'web', title: 'Générateur de documents Qualiopi',
+    client: 'Organisme de formation', year: '2026', stack: 'Next.js · NestJS',
+    summary: "Tout le dossier Qualiopi d'un organisme de formation, généré à partir d'une saisie unique.",
+    techs: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL', 'PDF', 'Word', 'Excel', 'API Claude', 'VPS'],
+    bullets: [
+      'Production de tout le dossier Qualiopi (7 critères, 32 indicateurs) à partir d’une saisie unique',
+      'API NestJS avec Prisma et PostgreSQL, interface Next.js',
+      'Génération de documents PDF, Word et Excel, export complet en ZIP, signature et cachet',
+      'Rédaction assistée par IA (API Claude), dossiers CFA et bilans de compétences',
+      'Déploiement sur VPS (Nginx, HTTPS)',
+    ],
+  },
+  {
+    id: 'sakafo', kind: 'mobile', title: 'Sakafo',
+    client: 'ORION SARL — stage de fin d’études', year: '2026', stack: 'React Native · FastAPI',
+    summary: "Suivi nutritionnel par IA : les calories et nutriments d'un repas estimés à partir d'une photo.",
+    techs: ['React Native', 'Expo', 'FastAPI', 'PostgreSQL', 'YOLO', 'YOLO-World', 'Docker', 'VPS'],
+    imgs: [
+      '/projets/sakafo-accueil.jpg', '/projets/sakafo-journal.jpg',
+      '/projets/sakafo-historique.jpg', '/projets/sakafo-profil.jpg',
+    ],
+    bullets: [
+      "Application mobile qui estime les calories et les nutriments d'un repas à partir d'une photo",
+      'Application React Native (Expo) et API FastAPI avec PostgreSQL',
+      'Détection des aliments par vision par ordinateur : YOLO (VietFood67, YOLOv8, YOLO-World)',
+      'Reconnaissance de plats malgaches, journal alimentaire, objectifs personnels et statistiques',
+      'Déploiement sur VPS avec Docker et Caddy (HTTPS)',
+    ],
+  },
   {
     id: 'ia', kind: 'mobile', title: 'Application mobile IA — Flyers & Images',
     client: 'Hipster-Marketing France', year: '2026', stack: 'React Native · NestJS',
@@ -70,7 +115,7 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'farm', kind: 'mobile', title: 'Farm Connect',
+    id: 'farm', kind: 'mobile', title: 'Farm’eure',
     client: 'Prest Agri Services — application publiée', year: '2026', stack: 'React Native · Supabase',
     summary: "Gestion d'exploitation agricole : matériels, entretiens, parcelles, stocks et travail de l'équipe.",
     techs: ['React Native', 'Expo', 'Supabase', 'PostgreSQL', 'Hors-ligne', 'Export PDF', 'App Store', 'Play Store'],
@@ -188,7 +233,7 @@ const PROJECTS: Project[] = [
 ];
 
 const EDUCATION = [
-  { period: '2025 — 2026', title: 'Master 2 en Informatique', place: 'ENI, Toliara', current: true },
+  { period: '2025 — 2026', title: 'Master 2 en Informatique', place: 'ENI, Fianarantsoa', current: true },
   { period: '2024 — 2025', title: 'Master 1 en Informatique', place: 'ENI, Toliara' },
   { period: '2021 — 2024', title: 'Licence en Informatique (L1 → L3)', place: 'ENI, Toliara' },
   { period: '2022 — 2023', title: 'Certification Développeur Backend', place: 'SAYNA, Toliara' },

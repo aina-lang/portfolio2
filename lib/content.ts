@@ -34,24 +34,24 @@ export type PortfolioContent = {
 export const CONTENT: PortfolioContent = {
   name: "Maminiaina Mercia",
   role: "Développeur fullstack web & mobile",
-  eyebrow: "ENI Toliara · Master 2 Informatique",
+  eyebrow: "Fullstack · Web, mobile & IA",
   pitch:
-    "Je conçois et développe des applications web et mobiles, du modèle de données à l'interface — React Native, Next.js, NestJS, Laravel.",
+    "Je conçois et développe des applications web et mobiles, du modèle de données au déploiement — React Native, Next.js, NestJS, FastAPI, IA.",
   ctaPrimary: "Voir mes projets",
   ctaSecondary: "Me contacter",
 
   stats: [
-    { value: 10, label: "Projets livrés" },
+    { value: 13, label: "Projets réalisés" },
     { value: 30, label: "Technologies" },
     { value: 3, label: "Ans d'expérience" },
   ],
 
   about: {
     intro:
-      "Étudiant en Master 2 en Informatique à l'École Nationale d'Informatique (ENI), je développe des applications web et mobiles en autonomie complète : conception, back-end, interface et mise en production.",
+      "Développeur fullstack web et mobile, je mène les projets de la conception au déploiement sur VPS, y compris l'intégration de modèles d'IA, pour des clients en France, en Guinée et à Madagascar.",
     detail:
       "Expertise en structures de données, algorithmes et résolution de problèmes. Habitué aux environnements collaboratifs et aux bonnes pratiques de développement logiciel — revue de code, intégration continue, documentation.",
-    school: "ENI Toliara",
+    school: "ENI Fianarantsoa",
     level: "Master 2",
     stack: "Next.js · React Native",
     status: "Disponible",
