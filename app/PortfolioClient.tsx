@@ -522,7 +522,9 @@ export default function PortfolioClient({ data }: { data: PortfolioContent }) {
           v: target,
           duration: 1.4,
           ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+          // Dès que le compteur entre à l'écran : un déclencheur plus bas le laissait à 0 sur
+          // les écrans peu hauts, où les chiffres sont tout en bas de la page d'accueil.
+          scrollTrigger: { trigger: el, start: 'top bottom', once: true },
           onUpdate: () => { el.textContent = String(Math.round(obj.v)); },
         });
       });
@@ -856,7 +858,7 @@ export default function PortfolioClient({ data }: { data: PortfolioContent }) {
                   {data.stats.map((s) => (
                     <div key={s.label}>
                       <dt className="font-display text-3xl font-semibold">
-                        <span data-count={s.value}>0</span>
+                        <span data-count={s.value}>{s.value}</span>
                       </dt>
                       <dd className="label mt-1">{s.label}</dd>
                     </div>
