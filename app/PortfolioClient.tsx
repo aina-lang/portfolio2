@@ -56,6 +56,8 @@ const PROJECTS: Project[] = [
     client: 'VitalLink Guinée', year: '2026', stack: 'Next.js · NestJS',
     summary: 'Plateforme de formation en ligne : formations, packs et parcours, avec paiement mobile.',
     techs: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL', 'JWT', 'Djomy', 'Docker', 'Caddy', 'GitHub Actions'],
+    link: 'https://digirise-academy.com',
+    imgs: ['/projets/digirise-accueil.png', '/projets/digirise-a-propos.png', '/projets/digirise-connexion.png'],
     bullets: [
       "Conception et réalisation d'une plateforme de formation en ligne (formations, packs, parcours)",
       'Front-end Next.js bilingue (français / anglais) et API NestJS avec Prisma et PostgreSQL',
@@ -69,6 +71,7 @@ const PROJECTS: Project[] = [
     client: 'Organisme de formation', year: '2026', stack: 'Next.js · NestJS',
     summary: "Tout le dossier Qualiopi d'un organisme de formation, généré à partir d'une saisie unique.",
     techs: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL', 'PDF', 'Word', 'Excel', 'API Claude', 'VPS'],
+    imgs: ['/projets/qualiopi-accueil.png', '/projets/qualiopi-connexion.png'],
     bullets: [
       'Production de tout le dossier Qualiopi (7 critères, 32 indicateurs) à partir d’une saisie unique',
       'API NestJS avec Prisma et PostgreSQL, interface Next.js',
@@ -1158,14 +1161,18 @@ export default function PortfolioClient({ data }: { data: PortfolioContent }) {
         {/* ---------------- Parcours ---------------- */}
         <section id="parcours" className="rule bg-surface py-24 sm:py-32">
           <div className={section}>
-            <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
-              <div data-reveal>
-                <p className="label flex items-center gap-3"><span className="h-px w-8 bg-accent" aria-hidden="true" /><span>04</span> — Parcours</p>
-                <h2 className="mt-4 font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-semibold leading-tight">
-                  Formation
-                </h2>
+            {/* Le titre est au-dessus des deux colonnes : « Langues » démarre ainsi à la hauteur
+                de la première ligne de formation (2025 — 2026), et non à celle du titre. */}
+            <div data-reveal>
+              <p className="label flex items-center gap-3"><span className="h-px w-8 bg-accent" aria-hidden="true" /><span>04</span> — Parcours</p>
+              <h2 className="mt-4 font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-semibold leading-tight">
+                Formation
+              </h2>
+            </div>
 
-                <ol className="mt-10 space-y-0">
+            <div className="mt-10 grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+              <div data-reveal>
+                <ol className="space-y-0">
                   {EDUCATION.map((f) => (
                     <li key={f.title} className="grid gap-1 border-t border-line py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
                       <span className="label pt-1">{f.period}</span>
@@ -1185,7 +1192,7 @@ export default function PortfolioClient({ data }: { data: PortfolioContent }) {
                 </ol>
               </div>
 
-              <div data-reveal className="space-y-10">
+              <div data-reveal className="space-y-10 lg:pt-6">
                 <div>
                   <p className="label">Langues</p>
                   <ul className="mt-5 space-y-4">
