@@ -147,7 +147,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 'zintra', kind: 'mobile', title: 'Zintra',
-    client: 'Application sociale — projet en cours', year: '2026', stack: 'React Native · Supabase',
+    client: 'Application sociale', year: '2026', stack: 'React Native · Supabase',
     summary: "Réseau social d'événements : créer, partager et vivre soirées, concerts et rencontres.",
     techs: ['React Native', 'Expo', 'Supabase', 'Stripe', 'Mapbox', 'Three.js', 'Skia', 'Sentry'],
     bullets: [
